@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UGV02 &amp; 저가형 VLA 모바일 로봇 플랫폼 브리프</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f6;
+      --ink: #111827;
+      --ink-muted: #4b5563;
+      --ink-subtle: #6b7280;
+      --border: #e5e7eb;
+      --border-strong: #d1d5db;
+      --accent: #0f4c81;
+      --accent-soft: #e8f1fa;
+      --accent-2: #0d9488;
+      --accent-2-soft: #e6f7f5;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --code-bg: #111827;
+      --code-fg: #f3f4f6;
+      --radius: 12px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.07);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 0.98rem;
+      letter-spacing: -0.02em;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-links a:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 24px 80px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #16324f 60%, #0f4c81 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 36px 36px 32px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(13, 148, 136, 0.35) 0%, rgba(13, 148, 136, 0) 70%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      line-height: 1.25;
+      letter-spacing: -0.025em;
+    }
+    .hero p {
+      margin: 0 0 24px;
+      max-width: 780px;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 0.98rem;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+    }
+    .kpi {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .kpi-label {
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 4px;
+    }
+    .kpi-val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    /* Section Headings */
+    section {
+      margin-bottom: 40px;
+      scroll-margin-top: 76px;
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 8px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sec-num {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #ffffff;
+      background: var(--accent);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .section-sub {
+      font-size: 0.86rem;
+      color: var(--ink-subtle);
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 18px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      vertical-align: middle;
+    }
+    .badge-primary { background: var(--accent-soft); color: var(--accent); }
+    .badge-teal { background: var(--accent-2-soft); color: var(--accent-2); }
+    .badge-warn { background: var(--warn-soft); color: var(--warn); }
+    .badge-gray { background: var(--surface-alt); color: var(--ink-muted); }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 760px;
+    }
+    thead th {
+      background: #162436;
+      color: #ffffff;
+      text-align: left;
+      padding: 13px 16px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr.highlight-row {
+      background: #f0f7ff;
+    }
+    tbody tr:hover { background: #f8fafc; }
+    tbody tr.highlight-row:hover { background: #e6f2ff; }
+
+    /* Code blocks & copy */
+    .code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86rem;
+      margin: 8px 0;
+      overflow-x: auto;
+    }
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+    .copy-btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .copy-btn.copied { background: var(--accent-2); border-color: var(--accent-2); }
+
+    /* Checklist */
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 12px;
+    }
+    .checklist li {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 12px 14px;
+      background: var(--surface-alt);
+      border-radius: 10px;
+      border-left: 3px solid var(--accent);
+    }
+    .check-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .callout-warn {
+      background: var(--warn-soft);
+      border: 1px solid #fcd34d;
+      border-left: 4px solid var(--warn);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 0.9rem;
+      color: #78350f;
+      margin-top: 16px;
+    }
+
+    /* Filter Pills */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .filter-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Video Cards */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 20px;
+    }
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .video-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .video-card.hidden { display: none; }
+    .video-frame-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      background: #0b1120;
+    }
+    .video-frame-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .video-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .video-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--ink-subtle);
+    }
+    .video-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+    .video-desc {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      flex: 1;
+    }
+    .video-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      margin-top: 4px;
+    }
+
+    /* Buttons & Links */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: #0b3a63;
+      color: #ffffff;
+    }
+
+    /* Embedded Document / PDF Viewer */
+    .doc-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .doc-tab {
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .doc-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .doc-panel { display: none; }
+    .doc-panel.active { display: block; }
+    .doc-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      border-radius: var(--radius) var(--radius) 0 0;
+      font-size: 0.86rem;
+    }
+    .doc-iframe {
+      width: 100%;
+      height: 680px;
+      border: 1px solid var(--border);
+      border-radius: 0 0 var(--radius) var(--radius);
+      background: #ffffff;
+      display: block;
+    }
+
+    /* Link Directory */
+    .link-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      transition: border-color 0.15s;
+    }
+    .link-item:hover { border-color: var(--accent); }
+    .link-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .link-title:hover { color: var(--accent); text-decoration: underline; }
+    .link-url {
+      font-size: 0.78rem;
+      color: var(--ink-subtle);
+      word-break: break-all;
+      margin-top: 2px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .link-note {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    /* SVG Diagram Container */
+    .diagram-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+    .diagram-box svg {
+      width: 100%;
+      min-width: 720px;
+      height: auto;
+      display: block;
+    }
+
+    /* Collapsible details */
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-top: 14px;
+    }
+    summary {
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--accent);
+      font-size: 0.95rem;
+    }
+    details[open] summary { margin-bottom: 12px; }
+
+    footer {
+      text-align: center;
+      color: var(--ink-subtle);
+      font-size: 0.82rem;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 24px 20px; }
+      .video-grid { grid-template-columns: 1fr; }
+      .doc-iframe { height: 500px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        VLA 모바일 로봇 베이스 브리프 · Waveshare UGV02 중심
+      </div>
+      <nav class="nav-links">
+        <a href="#overview">플랫폼 비교</a>
+        <a href="#ugv02-guide">UGV02 세팅</a>
+        <a href="#videos">유튜브 사례 (8)</a>
+        <a href="#docs">공식 PDF · 위키</a>
+        <a href="#links">링크 모음</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-eyebrow">Low-Cost Embodied AI &amp; VLA Testbed Brief · 2026-12-25</div>
+      <h1>Waveshare UGV02 기반 저가형 VLA 모바일 로봇 플랫폼 정리</h1>
+      <p>
+        Scout Mini 스타일의 <strong>하위 제어보드·엔코더·전원부 내장형 섀시</strong> 중 200만 원 이하 대안 비교부터,
+        최종 후보인 <strong>Waveshare UGV02 ($149.99)</strong>의 미니 PC·카메라 탑재 세팅 체크리스트,
+        실전 ROS 2 / AI 유튜브 사례 임베드, 공식 PDF·위키 문서까지 한 파일로 정리했다.
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">1순위 추천 섀시</div>
+          <div class="kpi-val">Waveshare UGV02</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">공식 섀시 단품가</div>
+          <div class="kpi-val">$149.99 (약 22만 원)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">구동 · 페이로드</div>
+          <div class="kpi-val">6륜 4WD · 최대 4kg</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">하위 제어 · 인터페이스</div>
+          <div class="kpi-val">ESP32 PID · JSON UART/USB</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">속도 · 등판</div>
+          <div class="kpi-val">0.05~0.41 m/s · 40mm 문턱</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Platform Comparison -->
+    <section id="overview">
+      <div class="section-head">
+        <h2><span class="sec-num">01</span> 200만 원 이하 제어보드 내장형 모바일 베이스 비교</h2>
+        <span class="section-sub">USB/UART/CAN으로 cmd_vel 바로 쏘는 Scout Mini 하위 대안</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>모델</th>
+              <th>예상 가격대</th>
+              <th>구동 / 섀시</th>
+              <th>내장 제어기 &amp; 인터페이스</th>
+              <th>페이로드 / 핵심 특징</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight-row">
+              <td>
+                <strong>Waveshare UGV02</strong><br/>
+                <span class="badge badge-primary">최종 1순위 추천</span>
+              </td>
+              <td><strong>$149.99 (약 22~35만 원)</strong><br/><span style="color:var(--ink-subtle);font-size:0.82rem;">풀킷(UGV Rover) 약 100만 원대</span></td>
+              <td>6륜 4WD (앞뒤 구동 + 가운데 아이들러)<br/>2mm 올알루미늄 바디</td>
+              <td><strong>ESP32 + 홀 엔코더 PID + IMU + 3S UPS</strong><br/>USB / UART 시리얼 JSON (115200 bps)</td>
+              <td>페이로드 <strong>4kg</strong>, 상단 1020 유럽 프로파일 레일 기본 장착. 가성비·확장성·미니 Scout Mini 감성 압도적.</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>WHEELTEC R550</strong><br/>
+                <span class="badge badge-gray">비교 후보</span>
+              </td>
+              <td>약 $239 + 배송비 $35<br/><span style="color:var(--ink-subtle);font-size:0.82rem;">(약 35~50만 원 / 풀킷 $1,119)</span></td>
+              <td>애커만 / 차동 / 4WD / 메카넘 선택</td>
+              <td><strong>STM32 (C30D) + 500라인 GMR 엔코더</strong><br/>USB-Serial / CAN (ROS 1·2 드라이버)</td>
+              <td>페이로드 3~6kg, 최고 속도 1.2~1.4m/s. 엔코더 정밀도는 우수하나 섀시 완성도·확장성 체감은 UGV02가 우세.</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>엔티렉스 STELLA B2 / N1</strong><br/>
+                <span class="badge badge-teal">국내 정발</span>
+              </td>
+              <td>181.5만 원 (B2)<br/>163.9만 원 (N1, VAT 포함)</td>
+              <td>2륜 차동 (실내 평지)<br/>넓은 알루미늄 평판</td>
+              <td><strong>전용 모터제어기 + 엔코더 내장</strong><br/>USB / 시리얼 (ROS 공식 패키지)</td>
+              <td>디바이스마트 즉시 구매, 세금계산서·AS 최강. 미니 PC·3D LiDAR 올리기 편하나 실내 평지 전용.</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>로보티즈 TurtleBot3</strong><br/>
+                <span class="badge badge-gray">ROS 표준</span>
+              </td>
+              <td>82.3만 원 (Burger)<br/>185.1만 원 (Waffle Pi)</td>
+              <td>2륜 차동 (다이나믹셀)<br/>모듈형 플라스틱 프레임</td>
+              <td><strong>OpenCR 제어보드 + IMU 내장</strong><br/>USB-Serial (RPi4 포함)</td>
+              <td>ROS 2 교과서라 트러블슈팅 제로. 단, 저속·경량 페이로드·실내 평지 전용.</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Yahboom ROSMASTER X3</strong>
+              </td>
+              <td>약 100만 원 내외 (SBC 제외)</td>
+              <td>4륜 메카넘 (전방향)<br/>알루미늄 프레임</td>
+              <td><strong>STM32 확장보드 내장</strong><br/>USB-Serial (RPi 5 / Jetson 호환)</td>
+              <td>횡이동 가능, 카메라·라이다 마운트 및 전원 분배 보드 구성 깔끔.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <details>
+        <summary>참고: 상용 RC카(1/10 크롤러) 개조 방식 vs UGV02 내장 베이스 비교 &amp; 연구 아이디어 메모</summary>
+        <div class="grid-2">
+          <div>
+            <p style="margin-top:0;"><strong>왜 상용 RC카 개조보다 UGV02가 편한가?</strong></p>
+            <ul style="margin:0;padding-left:18px;font-size:0.9rem;color:var(--ink-muted);">
+              <li>상용 RC카는 <strong>USB-to-PWM MCU + RC 수신기 MUX + 더블탭 후진 없는 크롤러 ESC</strong>를 직접 배선해야 하고, 휠 엔코더가 없어 배터리 전압 드리프트에 취약함.</li>
+              <li>UGV02는 $150에 <strong>알루미늄 섀시 + 1020 프로파일 레일 + 홀 엔코더 PID + IMU + 3S UPS + JSON 시리얼 API</strong>가 이미 완성되어 있어 미니 PC·카메라만 올리면 바로 VLA 실험 착수 가능.</li>
+            </ul>
+          </div>
+          <div>
+            <p style="margin-top:0;"><strong>연구 확장 아이디어 메모</strong></p>
+            <ul style="margin:0;padding-left:18px;font-size:0.9rem;color:var(--ink-muted);">
+              <li><strong>Drop-in VLA Pod:</strong> [미니 PC + USB 카메라 + PD 보조배터리]를 1020 레일 탈부착 모듈로 묶어 여러 베이스로 1분 만에 옮겨 달아 Cross-Embodiment VLA 검증.</li>
+              <li><strong>초저가 Multi-Robot VLA Fleet:</strong> 대당 30~50만 원대면 5대 이상 멀티로봇 테스트베드 구축이 현실적. 단일 GPU 워크스테이션 배치 추론 + Wi-Fi Action Chunking 구조로 확장 가능.</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- Section 2: UGV02 Setup & Architecture -->
+    <section id="ugv02-guide">
+      <div class="section-head">
+        <h2><span class="sec-num">02</span> Waveshare UGV02 + 미니 PC / VLA 세팅 가이드</h2>
+        <span class="section-sub">배선 아키텍처 · JSON 제어 프로토콜 · 실전 함정 회피</span>
+      </div>
+
+      <!-- Inline SVG System Architecture Diagram -->
+      <div class="diagram-box">
+        <svg viewBox="0 0 980 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="UGV02 VLA 미니 PC 연동 아키텍처 다이어그램">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f4c81"/>
+            </marker>
+            <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+            </marker>
+            <marker id="arrow-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+            </marker>
+          </defs>
+
+          <!-- Background zones -->
+          <rect x="12" y="14" width="235" height="255" rx="14" fill="#f0f7ff" stroke="#bfdbfe" stroke-width="1.5"/>
+          <text x="28" y="38" font-size="12" font-weight="800" fill="#0f4c81">OFF-BOARD (연구실 GPU 서버)</text>
+
+          <rect x="285" y="14" width="683" height="255" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <text x="302" y="38" font-size="12" font-weight="800" fill="#334155">ON-BOARD (Waveshare UGV02 + 상단 1020 레일 모듈)</text>
+
+          <!-- GPU Server box -->
+          <rect x="28" y="58" width="203" height="122" rx="10" fill="#ffffff" stroke="#0f4c81" stroke-width="1.8"/>
+          <text x="42" y="84" font-size="14" font-weight="800" fill="#111827">GPU Workstation</text>
+          <text x="42" y="106" font-size="11.5" fill="#4b5563">• VLA / VLM 추론 엔진</text>
+          <text x="42" y="125" font-size="11.5" fill="#4b5563">• Action Chunk (H 스텝) 생성</text>
+          <text x="42" y="144" font-size="11.5" fill="#4b5563">• ROS 2 / WebRTC / Foxglove</text>
+          <text x="42" y="166" font-size="11" font-weight="700" fill="#0f4c81">※ 경량 모델은 온보드 단독 가능</text>
+
+          <!-- Mini PC / SBC box -->
+          <rect x="305" y="58" width="250" height="118" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.8"/>
+          <text x="320" y="84" font-size="14" font-weight="800" fill="#111827">Mini PC / RPi 5 / Jetson</text>
+          <text x="320" y="106" font-size="11.5" fill="#4b5563">• USB 광각 카메라 / OAK-D / LiDAR 직결</text>
+          <text x="320" y="125" font-size="11.5" fill="#4b5563">• Action Chunk 로컬 타이머(20~50Hz)</text>
+          <text x="320" y="144" font-size="11.5" fill="#4b5563">• ROS 2 cmd_vel → JSON 시리얼 브리지</text>
+          <text x="320" y="164" font-size="11" font-weight="700" fill="#0d9488">※ 타사 센서는 반드시 여기 USB 직결</text>
+
+          <!-- Power Bank for Mini PC -->
+          <rect x="305" y="196" width="250" height="56" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+          <text x="320" y="219" font-size="12.5" font-weight="800" fill="#92400e">연산 전원 분리 (x86 미니 PC 권장)</text>
+          <text x="320" y="239" font-size="11" fill="#78350f">65~100W USB-C PD 보조배터리 (RPi는 3S UPS 가능)</text>
+
+          <!-- UGV02 ESP32 Driver Board -->
+          <rect x="615" y="58" width="185" height="118" rx="10" fill="#ffffff" stroke="#0f4c81" stroke-width="1.8"/>
+          <text x="630" y="84" font-size="13.5" font-weight="800" fill="#111827">UGV02 ESP32 보드</text>
+          <text x="630" y="106" font-size="11.5" fill="#4b5563">• JSON API 파싱 (115200)</text>
+          <text x="630" y="125" font-size="11.5" fill="#4b5563">• 홀 엔코더 폐루프 PID</text>
+          <text x="630" y="144" font-size="11.5" fill="#4b5563">• 9축 IMU + INA219</text>
+          <text x="630" y="164" font-size="11" font-weight="700" fill="#0f4c81">• 하트비트 타임아웃 E-stop</text>
+
+          <!-- 3S UPS Battery -->
+          <rect x="615" y="196" width="185" height="56" rx="10" fill="#e8f1fa" stroke="#60a5fa" stroke-width="1.5"/>
+          <text x="630" y="219" font-size="12.5" font-weight="800" fill="#0f4c81">내장 3S UPS (구동 전원)</text>
+          <text x="630" y="239" font-size="11" fill="#1e3a8a">비보호 18650 × 3 (별매) · 12.6V</text>
+
+          <!-- Motors -->
+          <rect x="832" y="58" width="120" height="118" rx="10" fill="#162436" stroke="#162436"/>
+          <text x="846" y="88" font-size="13" font-weight="800" fill="#ffffff">6륜 4WD 구동</text>
+          <text x="846" y="112" font-size="11" fill="#cbd5e1">앞/뒤 4모터</text>
+          <text x="846" y="130" font-size="11" fill="#cbd5e1">(1:30 감속)</text>
+          <text x="846" y="152" font-size="10.5" fill="#5eead4">실내 회전 저항 시</text>
+          <text x="846" y="166" font-size="10.5" fill="#5eead4">중앙 2륜 제거 가능</text>
+
+          <!-- Arrows -->
+          <!-- Wi-Fi -->
+          <line x1="231" y1="115" x2="302" y2="115" stroke="#0f4c81" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+          <text x="266" y="104" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f4c81">Wi-Fi</text>
+          <text x="266" y="133" text-anchor="middle" font-size="9.5" fill="#4b5563">RGB / Action</text>
+
+          <!-- USB/UART -->
+          <line x1="555" y1="115" x2="612" y2="115" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arrow-teal)" marker-start="url(#arrow-teal)"/>
+          <text x="584" y="102" text-anchor="middle" font-size="10" font-weight="700" fill="#0d9488">USB/UART</text>
+          <text x="584" y="132" text-anchor="middle" font-size="9.5" fill="#4b5563">JSON</text>
+
+          <!-- Motors -->
+          <line x1="800" y1="115" x2="829" y2="115" stroke="#0f4c81" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <!-- Power arrows -->
+          <line x1="430" y1="196" x2="430" y2="179" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrow-warn)"/>
+          <line x1="707" y1="196" x2="707" y2="179" stroke="#0f4c81" stroke-width="1.8" marker-end="url(#arrow)"/>
+        </svg>
+      </div>
+
+      <div class="grid-2">
+        <!-- Left: 5 Checklist items -->
+        <div class="card">
+          <h3 style="margin-top:0;font-size:1.05rem;">주문 · 세팅 전 필수 체크 5가지</h3>
+          <ul class="checklist">
+            <li>
+              <span class="check-num">1</span>
+              <div>
+                <strong>비보호(Unprotected) 18650 3셀 별도 구매 + EU 플러그 선택</strong><br/>
+                <span style="font-size:0.88rem;color:var(--ink-muted);">배터리 미포함 출고. 보호회로·충방전(3S UPS)·INA219 모니터링은 보드에 내장되어 있으므로 <em>보호회로 없는 플랫탑 18650 셀</em> 3알을 넣어야 길이가 맞는다. 결제 시 <strong>EU 플러그</strong>로 고르면 국내 220V 직결 가능.</span>
+              </div>
+            </li>
+            <li>
+              <span class="check-num">2</span>
+              <div>
+                <strong>미니 PC USB 직결 시 배선 팁</strong><br/>
+                <span style="font-size:0.88rem;color:var(--ink-muted);">RPi 4/5·Jetson은 상단 40핀 UART 직결 설계. 일반 x86 미니 PC를 USB로 꽂으려면 처음 조립할 때 본체 커버를 열어 내부 드라이버 보드 USB-C 포트에 <strong>ㄱ자 USB 케이블</strong>을 미리 뽑아두거나 외부 USB-to-TTL 어댑터를 UART 핀에 물려두는 게 편하다.</span>
+              </div>
+            </li>
+            <li>
+              <span class="check-num">3</span>
+              <div>
+                <strong>저속 정밀 기동에 최적화된 속도 대역</strong><br/>
+                <span style="font-size:0.88rem;color:var(--ink-muted);">1:30 감속 기어라 최고 속도는 0.41~0.5 m/s로 빠르지 않지만, 실내 VLA 실험에서 0.05~0.4 m/s 저속 제어, 제자리 회전(회전반경 0m), 40mm 문턱 돌파에 딱 맞는다.</span>
+              </div>
+            </li>
+            <li>
+              <span class="check-num">4</span>
+              <div>
+                <strong>연산 전원 vs 구동 전원 분리 (미니 PC 기준)</strong><br/>
+                <span style="font-size:0.88rem;color:var(--ink-muted);">RPi 5는 내장 3S UPS에서 바로 전원을 따와도 되지만, x86 미니 PC는 급가속 시 전압 강하(Brownout) 방지를 위해 상단 1020 레일에 <strong>65~100W PD 보조배터리</strong>를 따로 묶어 전원을 분리하는 게 안전하다.</span>
+              </div>
+            </li>
+            <li>
+              <span class="check-num">5</span>
+              <div>
+                <strong>하트비트 타임아웃(E-stop) 기본 내장</strong><br/>
+                <span style="font-size:0.88rem;color:var(--ink-muted);">상위 PC 통신이 끊기거나 뻗으면 ESP32가 일정 시간 후 자동으로 모터를 정지시켜 폭주를 막는다.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Right: JSON API & Field Tips -->
+        <div style="display:flex;flex-direction:column;gap:18px;">
+          <div class="card">
+            <h3 style="margin-top:0;font-size:1.05rem;">JSON 시리얼 제어 치트시트 (115200 bps)</h3>
+            <p style="font-size:0.88rem;color:var(--ink-muted);margin:0 0 10px;">
+              바이너리 패킷 파싱 없이 USB/UART로 한 줄 JSON 문자열만 쏘면 즉시 구동된다.
+            </p>
+            <div style="font-size:0.8rem;font-weight:700;color:var(--ink-subtle);">좌/우 휠 선속도 직접 지정 (m/s)</div>
+            <div class="code-row">
+              <code>{"T":1,"L":0.2,"R":0.2}</code>
+              <button class="copy-btn" data-copy='{"T":1,"L":0.2,"R":0.2}'>복사</button>
+            </div>
+            <div style="font-size:0.8rem;font-weight:700;color:var(--ink-subtle);margin-top:10px;">ROS 2 <code>cmd_vel</code> 대응 (선속도 X m/s, 각속도 Z rad/s)</div>
+            <div class="code-row">
+              <code>{"T":13,"X":0.25,"Z":0.3}</code>
+              <button class="copy-btn" data-copy='{"T":13,"X":0.25,"Z":0.3}'>복사</button>
+            </div>
+            <div style="font-size:0.8rem;font-weight:700;color:var(--ink-subtle);margin-top:10px;">즉시 정지</div>
+            <div class="code-row">
+              <code>{"T":13,"X":0.0,"Z":0.0}</code>
+              <button class="copy-btn" data-copy='{"T":13,"X":0.0,"Z":0.0}'>복사</button>
+            </div>
+          </div>
+
+          <div class="card" style="border-left:4px solid var(--accent-2);">
+            <h3 style="margin-top:0;font-size:1.05rem;">유튜브 실전 사례에서 검증된 3가지 실무 팁</h3>
+            <ul style="margin:0;padding-left:18px;font-size:0.89rem;color:var(--ink-muted);display:grid;gap:8px;">
+              <li><strong>실내 평지라면 가운데 바퀴 2개 제거 고려:</strong> 6륜 중 중앙 2륜은 무동력 아이들러다. 실내 바닥에서 스키드 스티어 회전 저항이 커서 <em>중앙 2륜을 떼고 4륜으로 굴렸더니 주행·회전이 훨씬 매끄러웠다</em>는 실전 보고(Arsham Faghihnasiri).</li>
+              <li><strong>휠 오도메트리 단독 SLAM 비추:</strong> 스키드 스티어 + 중공 고무 타이어 특성상 제자리 회전 슬립이 발생한다. 단기 VLA 제어엔 충분하지만 맵핑까지 병행한다면 <em>LiDAR Odometry(RF2O)나 Visual Odometry</em>를 메인으로 잡는 게 안전.</li>
+              <li><strong>서드파티 센서는 미니 PC/RPi USB 직결:</strong> ESP32 보드의 LiDAR·서보 포트는 Waveshare 자사 센서 핀아웃 기준이다. RPLidar·일반 USB 카메라는 상위 보드에 바로 꽂고 UGV02는 순수 베이스로 쓰는 게 정답.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: YouTube Embedded Case Studies -->
+    <section id="videos">
+      <div class="section-head">
+        <h2><span class="sec-num">03</span> UGV02 / UGV Rover 유튜브 실전 사례 (임베드)</h2>
+        <span class="section-sub">로컬 file:// 환경에서 재생이 제한되면 카드 하단 'YouTube에서 열기' 버튼 사용</span>
+      </div>
+
+      <div class="filter-bar" role="tablist">
+        <button class="filter-btn active" data-filter="all">전체 보기 (8)</button>
+        <button class="filter-btn" data-filter="ai-ros">AI · ROS 2 실전 (3)</button>
+        <button class="filter-btn" data-filter="review">주행 · 내부 해부 (2)</button>
+        <button class="filter-btn" data-filter="build">조립 · 세팅 가이드 (3)</button>
+      </div>
+
+      <div class="video-grid">
+
+        <!-- Video 1 -->
+        <article class="video-card" data-cat="ai-ros">
+          <div class="video-frame-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/bdYVPTu0zYw?rel=0"
+              title="Autonomous Mapping Rover | ROS 2, SLAM, Nav2 on Jetson Orin Nano"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="video-body">
+            <div class="video-meta">
+              <span class="badge badge-primary">AI · ROS 2 실전</span>
+              <span>Arsham Faghihnasiri · 09:16</span>
+            </div>
+            <h3 class="video-title">UGV02 + Jetson Orin Nano Super 자율 SLAM &amp; Frontier 탐사</h3>
+            <p class="video-desc">
+              UGV02 섀시 단품(가운데 아이들러 2륜 제거)에 Jetson Orin Nano Super + RPLidar C1만 얹어 ROS 2 Humble, slam_toolbox, RF2O, Nav2, 커스텀 탐사 알고리즘으로 집 전체를 자율 맵핑하고 복귀하는 실주행 사례.
+            </p>
+            <div class="video-actions">
+              <a class="btn btn-primary" href="https://www.youtube.com/watch?v=bdYVPTu0zYw" target="_blank" rel="noopener">YouTube에서 열기 ↗</a>
+              <a class="btn" href="https://github.com/ArshamFN/WaveShare-Jetson-ROS2-Rover" target="_blank" rel="noopener">GitHub 코드 ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Video 2 -->
+        <article class="video-card" data-cat="ai-ros">
+          <div class="video-frame-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/Wk8LO7MaRXo?rel=0"
+              title="I Built a Voice-Controlled AI Rover with Raspberry Pi 5 and Cloud GPUs"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="video-body">
+            <div class="video-meta">
+              <span class="badge badge-primary">AI · ROS 2 실전</span>
+              <span>Akamai Developers · 07:31</span>
+            </div>
+            <h3 class="video-title">UGV Rover + RPi 5 ↔ 외부 GPU 서버 AI 오프로딩 데모</h3>
+            <p class="video-desc">
+              UGV02 베이스 + RPi 5 + 카메라/마이크에서 외부 GPU(YOLO + Whisper + Qwen Tool-calling)로 영상을 스트리밍해 자연어 명령으로 물체를 탐색·추적하는 파이프라인. VLA 오프로딩 구조 레퍼런스로 최적.
+            </p>
+            <div class="video-actions">
+              <a class="btn btn-primary" href="https://www.youtube.com/watch?v=Wk8LO7MaRXo" target="_blank" rel="noopener">YouTube에서 열기 ↗</a>
+              <a class="btn" href="https://github.com/akamai-developers" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Video 3 -->
+        <article class="video-card" data-cat="ai-ros">
+          <div class="video-frame-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/bl74KvUTyGQ?rel=0"
+              title="UGV Rover M2 Kit 6x4 + 4-DOF Arm ROS 2 MoveIt"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="video-body">
+            <div class="video-meta">
+              <span class="badge badge-primary">AI · ROS 2 실전</span>
+              <span>Waveshare 공식 · 00:20</span>
+            </div>
+            <h3 class="video-title">UGV Rover M2 Kit (6x4 섀시 + 4-DOF 로봇팔 + ROS 2 MoveIt)</h3>
+            <p class="video-desc">
+              동일한 UGV02 6x4 베이스 위에 4자유도 소형 로봇팔과 광각 카메라를 얹어 모바일 매니퓰레이션과 Gazebo 시뮬레이션까지 확장한 공식 사례.
+            </p>
+            <div class="video-actions">
+              <a class="btn btn-primary" href="https://www.youtube.com/watch?v=bl74KvUTyGQ" target="_blank" rel="noopener">YouTube에서 열기 ↗</a>
+              <a class="btn" href="https://www.waveshare.com/ugv-rover-m2.htm" target="_blank" rel="noopener">제품 페이지 ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Video 4 -->
+        <article class="video-card" data-cat="review">
+          <div class="video-frame-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/lXm6pEdEWdU?rel=0"
+              title="UGV02 6x4 Off-Road Demo"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="video-body">
+            <div class="video-meta">
+              <span class="badge badge-teal">주행 · 내부 해부</span>
+              <span>Waveshare 공식 · 02:20</span>
+            </div>
+            <h3 class="video-title">UGV02 6x4 섀시 공식 주행·서스펜션·확장 레일 데모</h3>
+            <p class="video-desc">
+              실물 크기, 중공 고무 타이어의 충격 흡수 및 험지·문턱 주파력, 상단 1020 유럽 규격 프로파일 레일 확장 구조를 한눈에 파악할 수 있는 공식 소개 영상.
+            </p>
+            <div class="video-actions">
+              <a class="btn btn-primary" href="https://www.youtube.com/watch?v=lXm6pEdEWdU" target="_blank" rel="noopener">YouTube에서 열기 ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Video 5 -->
+        <article class="video-card" data-cat="review">
+          <div class="video-frame-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/V7W_0DC2Zw4?rel=0"
+              title="Waveshare Rover Intro for DPRG"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="video-body">
+            <div class="video-meta">
+              <span class="badge badge-teal">주행 · 내부 해부</span>
+              <span>Iron Reign (DPRG 세미나) · 19:50</span>
+            </div>
+            <h3 class="video-title">Waveshare Rover / UGV 시리즈 솔직 기술 리뷰 &amp; 보드 해부</h3>
+            <p class="video-desc">
+              미국 로보틱스 동호회(DPRG) 20분 발표. WAVE ROVER(무엔코더)와 UGV02(엔코더·고토크·레일) 차이, 내부 General Driver Board 핀아웃, JSON API, RPLidar 커넥터 비호환 주의점까지 상세 해부.
+            </p>
+            <div class="video-actions">
+              <a class="btn btn-primary" href="https://www.youtube.com/watch?v=V7W_0DC2Zw4" target="_blank" rel="noopener">YouTube에서 열기 ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Video 6 -->
+        <article class="video-card" data-cat="build">
+          <div class="video-frame-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/R0-QG33DznY?rel=0"
+              title="UGV Rover ROS2 Kit Build: Jetson Orin Nano, D500 LIDAR, OAK-D Lite"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="video-body">
+            <div class="video-meta">
+              <span class="badge badge-warn">조립 · 세팅 가이드</span>
+              <span>Waveshare 공식 · 03:11</span>
+            </div>
+            <h3 class="video-title">Jetson Orin Nano + LiDAR + OAK-D Lite + 18650 배터리 조립</h3>
+            <p class="video-desc">
+              상판 분리, Jetson Orin Nano 마운팅, UART/DC5525 전원 연결, 하판 18650 3셀 극성 삽입 및 충전기 연결을 통한 3S UPS 최초 활성화 절차까지 단계별 시연.
+            </p>
+            <div class="video-actions">
+              <a class="btn btn-primary" href="https://www.youtube.com/watch?v=R0-QG33DznY" target="_blank" rel="noopener">YouTube에서 열기 ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Video 7 -->
+        <article class="video-card" data-cat="build">
+          <div class="video-frame-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/8wqPs7rNkJ4?rel=0"
+              title="UGV Rover & Beast Build: Raspberry Pi 5/4B"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="video-body">
+            <div class="video-meta">
+              <span class="badge badge-warn">조립 · 세팅 가이드</span>
+              <span>Waveshare 공식 · 05:09</span>
+            </div>
+            <h3 class="video-title">Raspberry Pi 5 / 4B + LiDAR + OAK 카메라 탑재 가이드</h3>
+            <p class="video-desc">
+              라즈베리파이 5 및 4B의 40핀 헤더 직결 방식, 쿨링팬 장착, 카메라 케이블 정리, UPS 활성화 과정을 보여준다.
+            </p>
+            <div class="video-actions">
+              <a class="btn btn-primary" href="https://www.youtube.com/watch?v=8wqPs7rNkJ4" target="_blank" rel="noopener">YouTube에서 열기 ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Video 8 -->
+        <article class="video-card" data-cat="build">
+          <div class="video-frame-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/g5G7K2GwzEc?rel=0"
+              title="Waveshare UGV02 standalone Wi-Fi test"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="video-body">
+            <div class="video-meta">
+              <span class="badge badge-warn">조립 · 세팅 가이드</span>
+              <span>Xeno Visuals · 00:56</span>
+            </div>
+            <h3 class="video-title">상위 PC 없이 내장 ESP32 Wi-Fi 웹 서버 단독 구동 테스트</h3>
+            <p class="video-desc">
+              섀시 수령 직후 미니 PC나 RPi를 달기 전에 내장 ESP32 Wi-Fi 웹 컨트롤러만으로 모터·구동계 정상 여부를 1분 만에 검증하는 모습.
+            </p>
+            <div class="video-actions">
+              <a class="btn btn-primary" href="https://www.youtube.com/watch?v=g5G7K2GwzEc" target="_blank" rel="noopener">YouTube에서 열기 ↗</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Section 4: Official PDF & Docs Viewer -->
+    <section id="docs">
+      <div class="section-head">
+        <h2><span class="sec-num">04</span> 공식 PDF 브로슈어 &amp; 기술 문서 뷰어 (임베드)</h2>
+        <span class="section-sub">브라우저 보안 정책(X-Frame-Options/CORS)으로 프레임이 막히면 우측 상단 버튼으로 즉시 새 탭 열기</span>
+      </div>
+
+      <div class="doc-tabs" role="tablist">
+        <button class="doc-tab active" data-doc="pdf-r550">📄 WHEELTEC R550 공식 PDF 브로슈어</button>
+        <button class="doc-tab" data-doc="wiki-ugv02">📘 Waveshare UGV02 공식 위키 (API·회로도)</button>
+        <button class="doc-tab" data-doc="prod-ugv02">🛒 Waveshare UGV02 공식 스펙 페이지</button>
+      </div>
+
+      <!-- Panel 1: WHEELTEC R550 PDF -->
+      <div class="doc-panel active" id="doc-pdf-r550">
+        <div class="doc-toolbar">
+          <div>
+            <strong>WHEELTEC R550 Official Brochure (PDF)</strong>
+            <span class="badge badge-primary" style="margin-left:6px;">공식 PDF</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn" id="togglePdfEngine">Google Docs 뷰어로 전환</button>
+            <a class="btn btn-primary" href="https://www.wheeltec.net/R550.pdf" target="_blank" rel="noopener">원본 PDF 새 탭 열기 ↗</a>
+          </div>
+        </div>
+        <iframe
+          id="r550PdfFrame"
+          class="doc-iframe"
+          src="https://www.wheeltec.net/R550.pdf"
+          title="WHEELTEC R550 공식 PDF 브로슈어">
+        </iframe>
+      </div>
+
+      <!-- Panel 2: Waveshare UGV02 Wiki -->
+      <div class="doc-panel" id="doc-wiki-ugv02">
+        <div class="doc-toolbar">
+          <div>
+            <strong>Waveshare UGV02 공식 위키</strong>
+            <span style="color:var(--ink-subtle);margin-left:6px;font-size:0.82rem;">(Waveshare는 단일 PDF 브로슈어 대신 위키에서 JSON API·배선·회로도·3D STEP을 통합 배포)</span>
+          </div>
+          <a class="btn btn-primary" href="https://www.waveshare.com/wiki/UGV02" target="_blank" rel="noopener">공식 위키 새 탭 열기 ↗</a>
+        </div>
+        <iframe
+          class="doc-iframe"
+          src="https://www.waveshare.com/wiki/UGV02"
+          title="Waveshare UGV02 공식 위키">
+        </iframe>
+      </div>
+
+      <!-- Panel 3: Waveshare UGV02 Product Page -->
+      <div class="doc-panel" id="doc-prod-ugv02">
+        <div class="doc-toolbar">
+          <div>
+            <strong>Waveshare UGV02 공식 제품 페이지 ($149.99)</strong>
+          </div>
+          <a class="btn btn-primary" href="https://www.waveshare.com/ugv02.htm" target="_blank" rel="noopener">공식 스토어 새 탭 열기 ↗</a>
+        </div>
+        <iframe
+          class="doc-iframe"
+          src="https://www.waveshare.com/ugv02.htm"
+          title="Waveshare UGV02 공식 제품 페이지">
+        </iframe>
+      </div>
+
+      <div class="callout-warn">
+        <strong>참고:</strong> Waveshare UGV02는 제조사가 별도의 단일 PDF 스펙 시트 대신 <strong>공식 위키(<a href="https://www.waveshare.com/wiki/UGV02" target="_blank" rel="noopener" style="color:#78350f;">waveshare.com/wiki/UGV02</a>)</strong> 내부에 회로도 PDF·3D STEP·JSON 명령어 표·펌웨어 링크를 올려두는 방식이다. 일부 브라우저나 사내망에서 외부 사이트 <code>iframe</code> 로딩이 차단될 경우, 각 뷰어 우측 상단의 <strong>새 탭 열기</strong> 버튼을 누르면 바로 확인할 수 있다.
+      </div>
+    </section>
+
+    <!-- Section 5: Complete Link Directory -->
+    <section id="links">
+      <div class="section-head">
+        <h2><span class="sec-num">05</span> 구매 · 공식 문서 · GitHub 전체 링크 디렉토리</h2>
+        <span class="section-sub">대화에서 검증된 링크만 수록</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- UGV02 Links -->
+        <div class="card">
+          <h3 style="margin-top:0;font-size:1.05rem;color:var(--accent);">Waveshare UGV02 (1순위 추천)</h3>
+          <div style="display:grid;gap:10px;">
+            <div class="link-item">
+              <div>
+                <a class="link-title" href="https://www.waveshare.com/ugv02.htm" target="_blank" rel="noopener">Waveshare UGV02 공식 스토어 ($149.99)</a>
+                <div class="link-url">https://www.waveshare.com/ugv02.htm</div>
+                <div class="link-note">EU 플러그(220V) 옵션 선택 가능</div>
+              </div>
+              <button class="btn copy-url" data-copy="https://www.waveshare.com/ugv02.htm">복사</button>
+            </div>
+            <div class="link-item">
+              <div>
+                <a class="link-title" href="https://ko.aliexpress.com/item/1005008612240625.html" target="_blank" rel="noopener">알리익스프레스 UGV02 6x4 섀시 (한국어)</a>
+                <div class="link-url">https://ko.aliexpress.com/item/1005008612240625.html</div>
+              </div>
+              <button class="btn copy-url" data-copy="https://ko.aliexpress.com/item/1005008612240625.html">복사</button>
+            </div>
+            <div class="link-item">
+              <div>
+                <a class="link-title" href="https://www.waveshare.com/wiki/UGV02" target="_blank" rel="noopener">Waveshare UGV02 공식 위키</a>
+                <div class="link-url">https://www.waveshare.com/wiki/UGV02</div>
+                <div class="link-note">배선도 · JSON 제어 API · RPi/Jetson 연동 · 자료 다운로드</div>
+              </div>
+              <button class="btn copy-url" data-copy="https://www.waveshare.com/wiki/UGV02">복사</button>
+            </div>
+            <div class="link-item">
+              <div>
+                <a class="link-title" href="https://github.com/waveshareteam/ugv_base_general" target="_blank" rel="noopener">ESP32 하위 제어기 오픈소스 펌웨어 (GitHub)</a>
+                <div class="link-url">https://github.com/waveshareteam/ugv_base_general</div>
+              </div>
+              <button class="btn copy-url" data-copy="https://github.com/waveshareteam/ugv_base_general">복사</button>
+            </div>
+            <div class="link-item">
+              <div>
+                <a class="link-title" href="https://www.waveshare.com/ugv-rover-pt-jetson-orin-ros2-kit.htm" target="_blank" rel="noopener">UGV Rover ROS 2 Jetson Orin Kit (풀킷 참고)</a>
+                <div class="link-url">https://www.waveshare.com/ugv-rover-pt-jetson-orin-ros2-kit.htm</div>
+              </div>
+              <button class="btn copy-url" data-copy="https://www.waveshare.com/ugv-rover-pt-jetson-orin-ros2-kit.htm">복사</button>
+            </div>
+            <div class="link-item">
+              <div>
+                <a class="link-title" href="https://www.waveshare.com/ugv-rover-m2.htm" target="_blank" rel="noopener">UGV Rover M2 Kit (4-DOF 로봇팔 확장 참고)</a>
+                <div class="link-url">https://www.waveshare.com/ugv-rover-m2.htm</div>
+              </div>
+              <button class="btn copy-url" data-copy="https://www.waveshare.com/ugv-rover-m2.htm">복사</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- WHEELTEC R550 + Open Source Repos -->
+        <div style="display:flex;flex-direction:column;gap:18px;">
+          <div class="card">
+            <h3 style="margin-top:0;font-size:1.05rem;">WHEELTEC R550 (비교 후보)</h3>
+            <div style="display:grid;gap:10px;">
+              <div class="link-item">
+                <div>
+                  <a class="link-title" href="https://www.wheeltec.net/R550.pdf" target="_blank" rel="noopener">WHEELTEC R550 공식 브로슈어 (PDF)</a>
+                  <div class="link-url">https://www.wheeltec.net/R550.pdf</div>
+                </div>
+                <button class="btn copy-url" data-copy="https://www.wheeltec.net/R550.pdf">복사</button>
+              </div>
+              <div class="link-item">
+                <div>
+                  <a class="link-title" href="https://wheeltec.net/product/html/?170.html" target="_blank" rel="noopener">WHEELTEC R550 공식 제품 페이지</a>
+                  <div class="link-url">https://wheeltec.net/product/html/?170.html</div>
+                </div>
+                <button class="btn copy-url" data-copy="https://wheeltec.net/product/html/?170.html">복사</button>
+              </div>
+              <div class="link-item">
+                <div>
+                  <a class="link-title" href="https://www.ebay.com/itm/365807883899" target="_blank" rel="noopener">eBay 섀시 + STM32 제어보드 단품 ($239 + $35)</a>
+                  <div class="link-url">https://www.ebay.com/itm/365807883899</div>
+                </div>
+                <button class="btn copy-url" data-copy="https://www.ebay.com/itm/365807883899">복사</button>
+              </div>
+              <div class="link-item">
+                <div>
+                  <a class="link-title" href="https://ko.aliexpress.com/item/1005012182332570.html" target="_blank" rel="noopener">알리익스프레스 R550 ROS 2 (한국어)</a>
+                  <div class="link-url">https://ko.aliexpress.com/item/1005012182332570.html</div>
+                </div>
+                <button class="btn copy-url" data-copy="https://ko.aliexpress.com/item/1005012182332570.html">복사</button>
+              </div>
+              <div class="link-item">
+                <div>
+                  <a class="link-title" href="https://www.wheeltec.net/down/class/index.php" target="_blank" rel="noopener">WHEELTEC 공식 다운로드 센터</a>
+                  <div class="link-url">https://www.wheeltec.net/down/class/index.php</div>
+                </div>
+                <button class="btn copy-url" data-copy="https://www.wheeltec.net/down/class/index.php">복사</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-top:0;font-size:1.05rem;">실전 프로젝트 오픈소스 레퍼런스</h3>
+            <div style="display:grid;gap:10px;">
+              <div class="link-item">
+                <div>
+                  <a class="link-title" href="https://github.com/ArshamFN/WaveShare-Jetson-ROS2-Rover" target="_blank" rel="noopener">WaveShare-Jetson-ROS2-Rover (SLAM·Nav2·탐사)</a>
+                  <div class="link-url">https://github.com/ArshamFN/WaveShare-Jetson-ROS2-Rover</div>
+                </div>
+                <button class="btn copy-url" data-copy="https://github.com/ArshamFN/WaveShare-Jetson-ROS2-Rover">복사</button>
+              </div>
+              <div class="link-item">
+                <div>
+                  <a class="link-title" href="https://github.com/akamai-developers" target="_blank" rel="noopener">Akamai Developers (RPi 5 + 클라우드 GPU 에이전트)</a>
+                  <div class="link-url">https://github.com/akamai-developers</div>
+                </div>
+                <button class="btn copy-url" data-copy="https://github.com/akamai-developers">복사</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Single-file HTML Technical Brief · Generated 2026-12-25 · 모든 외부 링크·유튜브 임베드·공식 PDF는 온라인 연결 시 동작
+    </footer>
+  </main>
+
+  <script>
+    // Copy buttons (JSON commands & URLs)
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const text = btn.getAttribute('data-copy');
+        try {
+          await navigator.clipboard.writeText(text);
+          const orig = btn.textContent;
+          btn.textContent = '복사됨 ✓';
+          btn.classList.add('copied');
+          setTimeout(() => {
+            btn.textContent = orig;
+            btn.classList.remove('copied');
+          }, 1400);
+        } catch (e) {
+          prompt('아래 내용을 복사하세요:', text);
+        }
+      });
+    });
+
+    // Video category filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const videoCards = document.querySelectorAll('.video-card');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.getAttribute('data-filter');
+        videoCards.forEach(card => {
+          if (cat === 'all' || card.getAttribute('data-cat') === cat) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Document viewer tabs
+    const docTabs = document.querySelectorAll('.doc-tab');
+    const docPanels = document.querySelectorAll('.doc-panel');
+    docTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        docTabs.forEach(t => t.classList.remove('active'));
+        docPanels.forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        const target = document.getElementById('doc-' + tab.getAttribute('data-doc'));
+        if (target) target.classList.add('active');
+      });
+    });
+
+    // Toggle PDF viewer engine (Direct vs Google Docs Viewer)
+    const toggleBtn = document.getElementById('togglePdfEngine');
+    const r550Frame = document.getElementById('r550PdfFrame');
+    let usingGoogleViewer = false;
+    const directPdfUrl = 'https://www.wheeltec.net/R550.pdf';
+    const gviewPdfUrl = 'https://docs.google.com/gview?url=https://www.wheeltec.net/R550.pdf&embedded=true';
+
+    if (toggleBtn && r550Frame) {
+      toggleBtn.addEventListener('click', () => {
+        usingGoogleViewer = !usingGoogleViewer;
+        r550Frame.src = usingGoogleViewer ? gviewPdfUrl : directPdfUrl;
+        toggleBtn.textContent = usingGoogleViewer ? '브라우저 기본 PDF 뷰어로 전환' : 'Google Docs 뷰어로 전환';
+      });
+    }
+  </script>
+</body>
+</html>
